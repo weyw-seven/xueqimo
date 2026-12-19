@@ -1,43 +1,33 @@
-# 学七馍 · Seven Bites Learning
+# 学七馍
 
-![卡通白吉馍图标](assets/icon.svg)
+![白吉馍图标](assets/icon.svg)
 
-一个面向讲义、教材、论文与算法自学的教学 Skill。先抓住核心问题和知识路线，再用贯穿实例把概念、推导与方法细节讲透。它尽可能覆盖原材料，同时允许调整讲解顺序和详略，并明确区分材料原意、补充解释和评价。
+**Seven Bites Learning** 是我整理的一套讲解方式。学一份讲义时，知道每个定义和公式的意思还不够，我更希望弄清楚它在解决什么问题，前一步怎么走到后一步，以及真正做题或使用这个方法时该怎样操作。讲义有时写得很简略，照着目录逐页复述并不能把这些地方讲清楚。
 
-**Seven Bites Learning** is a systematic tutoring skill for working through lectures, textbooks, papers, and algorithms. It connects the central question, derivations, examples, and practical details in one continuous explanation.
+这个 Skill 会先看材料的范围和主线，再选一个具体例子贯穿讲解。它尽量照顾讲义原有的知识点，但可以调整顺序和详略；遇到推导跳步，会补出中间过程。必要时画图，也可以引用核实过的页码。讲完一个相对完整的单元后，会给几道选择题，并直接附上答案和理由，不让学习过程停在“你先想一想”。动手实践可以另外提出，但不是每次讲解的必选项。
 
-## 它会怎样讲
-
-- 先梳理材料范围及核心问题，再按清晰的路线连续讲述；遇到逻辑跳跃，补足中间步骤。
-- 尽可能覆盖原讲义的重要内容，并说明讲解顺序、重点与取舍；可引用核实过的页码、图号和公式。
-- 在必要时使用准确的示意图、曲线、流程图等，配合文字与公式解释。
-- 每个较完整的教学单元末尾给出几道选择题，并在同一次回答中附答案和理由，便于直接核对。
-- 动手实践不是默认项目。可以在结尾询问是否需要；用户明确需要时，一次给出任务、提示及参考解法。
-- 对局部疑点从卡住的那一步继续讲，随后接回主线。
-
-完整的教学规则见 [SKILL.md](SKILL.md)。
+具体规则写在 [SKILL.md](SKILL.md)。
 
 ## 安装
 
-下载本仓库的 ZIP，解压后将整个仓库文件夹作为一个 Skill 导入支持 Skill 的客户端；也可以将包含 `SKILL.md`、`agents/` 和 `assets/` 的文件夹放入本地 Skill 目录。文件夹名称可使用 `seven-bites-learning`，其内部声明的 Skill 名称是 `seven-bites-learning`。
+如果使用 Codex，并且已经安装 Node.js 22.20 或更高版本，可以运行下面这条命令，将它装到当前用户的 Codex Skill 目录：
 
-在 ChatGPT 的技能编辑器中，可以通过上传文件夹或 ZIP 的方式导入；实际入口以当前客户端界面为准。
+```powershell
+npx skills add weyw-seven/xueqimo -g -a codex --copy -y
+```
 
-## 使用示例
+这里使用的是 [skills CLI](https://github.com/vercel-labs/skills)。`-g` 表示对当前用户生效，`-a codex` 指定 Codex，`--copy` 将文件复制到技能目录，`-y` 跳过交互确认。若想只在当前项目使用，去掉 `-g`。这条命令不会自动把技能装进 ChatGPT 网页中的个人技能列表；在 ChatGPT 中可通过技能编辑器导入本仓库的技能文件。
 
-> 用学七馍讲解这份单纯形法讲义。先说它解决什么问题，尽量覆盖原讲义，补足推导的跳步。每讲完一个单元给我几道选择题，直接附答案和解析。暂时不安排动手实践。
+也可以在 GitHub 页面下载仓库 ZIP，解压后保留 `SKILL.md`、`agents/`、`assets/` 的相对位置，再放入所用客户端的 Skill 目录。技能内部名称是 `seven-bites-learning`，显示名是“学七馍”。
 
-也可以只指定一个卡点，例如：“从讲义第 12 页的换基步骤接着讲，解释为什么要做比值检验。”引用页码时，应先核实材料中的实际位置。
+## 怎么用
 
-## 文件
+上传讲义后，可以直接说：
 
-| 路径 | 用途 |
-| --- | --- |
-| `SKILL.md` | 教学工作流与触发条件 |
-| `agents/openai.yaml` | 展示名称、描述与图标配置 |
-| `assets/icon.svg` | 可缩放的卡通白吉馍图标 |
-| `assets/baijimo-generated.png` | 生成的图标原稿 |
+> 用学七馍讲这份单纯形法讲义。先从它要解决的问题讲起，尽量覆盖讲义内容，把换基和比值检验之间的思路补清楚。每讲完一个单元给我几道选择题，附答案和解析。暂时不用安排动手实践。
 
-## 许可证
+如果只卡在一处，也可以指出页码和具体步骤，让它从那里接着讲。
 
-MIT，见 [LICENSE](LICENSE)。
+## 文件与许可
+
+`SKILL.md` 是教学规则，`agents/openai.yaml` 是名称及图标配置，`assets/icon.svg` 是卡通白吉馍图标，`assets/baijimo-generated.png` 是生成的图标原稿。本项目按 [MIT License](LICENSE) 开源。
