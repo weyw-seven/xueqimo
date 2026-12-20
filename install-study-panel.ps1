@@ -6,10 +6,10 @@ $ErrorActionPreference = 'Stop'
 $pluginName = 'xueqimo-study-panel'
 $source = Join-Path $PSScriptRoot 'study-panel'
 if (-not (Test-Path -LiteralPath (Join-Path $source 'plugin.json'))) {
-    throw "找不到学习面板插件：$source"
+    throw "Study panel files not found: $source"
 }
 if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
-    throw '请先安装 Node.js 22.6 或更高版本，并重新打开终端。'
+    throw 'Install Node.js 22.6 or newer, then reopen PowerShell.'
 }
 
 $homePath = [System.IO.Path]::GetFullPath($HomeDirectory)
@@ -30,12 +30,12 @@ $marketplaceDirectory = Split-Path -Parent $marketplacePath
 New-Item -ItemType Directory -Path $marketplaceDirectory -Force | Out-Null
 if (Test-Path -LiteralPath $marketplacePath) {
     $catalog = Get-Content -LiteralPath $marketplacePath -Raw -Encoding UTF8 | ConvertFrom-Json
-    if (-not $catalog.name) { throw "现有插件市场缺少名称：$marketplacePath" }
+    if (-not $catalog.name) { throw "Existing marketplace has no name: $marketplacePath" }
     $entries = @($catalog.plugins | Where-Object { $_.name -ne $pluginName })
 } else {
     $catalog = [pscustomobject]@{
         name = 'xueqimo-local'
-        interface = [pscustomobject]@{ displayName = '本地插件' }
+        interface = [pscustomobject]@{ displayName = 'Local plugins' }
         plugins = @()
     }
     $entries = @()
@@ -52,7 +52,7 @@ $temporary = "$marketplacePath.tmp"
 [System.IO.File]::WriteAllText($temporary, $json + [Environment]::NewLine, [System.Text.UTF8Encoding]::new($false))
 Move-Item -LiteralPath $temporary -Destination $marketplacePath -Force
 
-Write-Host "插件文件：$target"
-Write-Host "插件市场：$marketplacePath"
-Write-Host '请重启 ChatGPT 桌面端，在插件目录中选择该本地市场并安装“学七馍学习面板”。'
-Write-Host '侧栏问答还需要本机 OPENAI_API_KEY；目录和概念图无需密钥。'
+Write-Host "Plugin files: $target"
+Write-Host "Marketplace: $marketplacePath"
+Write-Host 'Restart ChatGPT Desktop. In Plugins, select the local marketplace and install xueqimo-study-panel.'
+Write-Host 'Sidebar Q&A also requires OPENAI_API_KEY. The outline and concept map do not.'
