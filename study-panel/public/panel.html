@@ -215,7 +215,7 @@
       if (msg.id !== undefined) { const pending = requests.get(msg.id); if (!pending) return; requests.delete(msg.id); msg.error ? pending.reject(new Error(msg.error.message || '插件调用失败')) : pending.resolve(msg.result); return; }
       if (msg.method === 'ui/notifications/tool-result') applySync(msg.params);
     });
-    if (window.parent !== window) rpcRequest('ui/initialize', { appInfo: { name: 'xueqimo-study-panel', version: '0.1.0' }, appCapabilities: {}, protocolVersion: '2026-01-26' })
+    if (window.parent !== window) rpcRequest('ui/initialize', { appInfo: { name: 'xueqimo', version: '0.2.0' }, appCapabilities: {}, protocolVersion: '2026-01-26' })
       .then(() => { hostConnected = true; window.parent.postMessage({ jsonrpc: '2.0', method: 'ui/notifications/initialized', params: {} }, '*'); })
       .catch(() => { $('askStatus').textContent = '无法连接插件宿主'; });
     else $('askStatus').textContent = '独立预览：目录与概念图可操作，问答需在插件中使用';
