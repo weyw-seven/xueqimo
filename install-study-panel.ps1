@@ -23,6 +23,8 @@ Copy-Item -LiteralPath (Join-Path $source 'plugin.json') -Destination $target -F
 Copy-Item -LiteralPath (Join-Path $source 'mcp.json') -Destination $target -Force
 Copy-Item -LiteralPath (Join-Path $source 'server.mjs') -Destination $target -Force
 Copy-Item -LiteralPath (Join-Path $source 'README.md') -Destination $target -Force
+New-Item -ItemType Directory -Path (Join-Path $target 'assets') -Force | Out-Null
+Copy-Item -LiteralPath (Join-Path $source 'assets\icon.svg') -Destination (Join-Path $target 'assets') -Force
 New-Item -ItemType Directory -Path (Join-Path $target 'public') -Force | Out-Null
 Copy-Item -LiteralPath (Join-Path $source 'public\panel.html') -Destination (Join-Path $target 'public') -Force
 
