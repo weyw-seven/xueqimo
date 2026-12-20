@@ -6,7 +6,7 @@
 
 需要 Node.js 22.6 或更高版本，以及支持本地插件和 MCP Apps 的 ChatGPT 桌面端。仓库根目录的 `.agents/plugins/marketplace.json` 把本插件列入本地插件目录。用桌面端打开本仓库作为项目，重启后在插件目录选择“学七馍本地插件”，安装“学七馍学习面板”，然后在本地会话中启用它。也可以通过 `codex plugin marketplace add weyw-seven/xueqimo` 添加仓库市场，再到桌面端安装。
 
-使用侧栏问答前，在本机为 ChatGPT 桌面端进程配置环境变量 `OPENAI_API_KEY`，重启应用。可选的 `OPENAI_MODEL` 用来指定有访问权限的 Responses API 模型，默认是 `gpt-6.1-terra`。不要把密钥写进仓库、讲义或聊天内容。API 调用另行计费。
+使用侧栏问答前，在本机为 ChatGPT 桌面端进程配置环境变量 `OPENAI_API_KEY`，重启应用。可选的 `OPENAI_MODEL` 用来指定有访问权限的 Responses API 模型，默认是 `gpt-6.1-terra`。
 
 在会话的内容标签中打开“学七馍学习面板”。在主聊天读过讲义后，可以说“把讲义目录、当前小节和概念关系同步到学习面板”。也可以直接在面板里添加章节、概念和关系。提问时，面板只掌握它收到的目录、概念和你粘贴的讲义摘录；它不会自动读取整份 PDF 或主聊天的全部历史。需要准确讨论某页的公式时，把那段原文放进摘录框。
 
