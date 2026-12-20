@@ -1,0 +1,11 @@
+{
+  "name": "xueqimo",
+  "displayName": "学七馍",
+  "version": "0.1.0",
+  "description": "循着讲义的问题、例子和推导连续讲解，补足跳步，并在每个单元后附选择题与答案。",
+  "author": { "name": "Xiaoyan Zhang" },
+  "homepage": "https://github.com/weyw-seven/xueqimo",
+  "repository": "https://github.com/weyw-seven/xueqimo",
+  "license": "MIT",
+  "skills": "."
+}
