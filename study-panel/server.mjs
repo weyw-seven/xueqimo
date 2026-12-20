@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 const html = readFileSync(new URL('./public/panel.html', import.meta.url), 'utf8');
 const resourceUri = 'ui://xueqimo/study-panel';
 const resourceMime = 'text/html;profile=mcp-app';
-const version = '0.1.0';
+const version = '0.2.0';
 
 const text = (value) => String(value ?? '').trim();
 const clipped = (value, limit) => text(value).slice(0, limit);
@@ -105,7 +105,7 @@ async function handle(message) {
   if (method === 'initialize') return reply(id, {
     protocolVersion: params.protocolVersion || '2025-11-25',
     capabilities: { tools: { listChanged: false }, resources: { listChanged: false } },
-    serverInfo: { name: 'xueqimo-study-panel', version },
+    serverInfo: { name: 'xueqimo', version },
   });
   if (method === 'ping') return reply(id, {});
   if (method === 'tools/list') return reply(id, { tools });
