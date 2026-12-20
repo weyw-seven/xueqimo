@@ -5,68 +5,67 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>学七馍 · 学习面板</title>
   <style>
-    :root { color-scheme: light; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color: #3b3029; background: #fbf8f1; }
+    :root { color-scheme: light; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color: #202123; background: #fff; --line: #e5e7eb; --soft: #f7f7f8; --muted: #6b7280; }
     * { box-sizing: border-box; }
     body { margin: 0; min-width: 280px; }
     button, input, textarea, select { font: inherit; }
     button { cursor: pointer; }
     .shell { min-height: 100vh; display: flex; flex-direction: column; }
-    header { padding: 18px 18px 14px; background: #f5ead9; border-bottom: 1px solid #e6d7c2; }
-    .brand { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 750; letter-spacing: .02em; }
-    .bread { width: 28px; height: 28px; border: 3px solid #bf8651; border-radius: 50%; background: #f5d997; box-shadow: inset 0 0 0 3px #fbecc7; display: grid; place-items: center; font-size: 12px; color: #73482d; }
-    .eyebrow { margin: 15px 0 3px; color: #8a725f; font-size: 11px; letter-spacing: .08em; }
-    .lesson-title { display: block; border: 0; padding: 2px 0; width: 100%; background: transparent; font-size: 18px; font-weight: 720; color: #362b24; outline: none; }
-    .lesson-title::placeholder { color: #9c8b7d; }
-    .current { margin: 7px 0 0; font-size: 12px; color: #6f5d50; line-height: 1.5; }
-    nav { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid #e9dfd0; background: #fffdf9; }
-    nav button { border: 0; background: none; padding: 12px 5px 11px; color: #806d5c; font-size: 13px; border-bottom: 2px solid transparent; }
-    nav button[aria-selected="true"] { color: #8e4e25; border-color: #b56b3b; font-weight: 700; }
+    header { padding: 18px 18px 15px; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 650; }
+    .bread { width: 25px; height: 25px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; display: grid; place-items: center; font-size: 13px; color: #374151; }
+    .eyebrow { margin: 16px 0 4px; color: var(--muted); font-size: 12px; }
+    .lesson-title { display: block; border: 0; padding: 2px 0; width: 100%; background: transparent; font-size: 17px; font-weight: 600; color: #202123; outline: none; }
+    .lesson-title::placeholder { color: #9ca3af; }
+    .current { margin: 6px 0 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+    nav { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); background: #fff; }
+    nav button { border: 0; background: none; padding: 12px 4px 10px; color: var(--muted); font-size: 13px; border-bottom: 2px solid transparent; }
+    nav button[aria-selected="true"] { color: #202123; border-color: #202123; font-weight: 600; }
     main { flex: 1; min-height: 0; }
-    .page { display: none; padding: 16px 18px 24px; }
+    .page { display: none; padding: 18px 18px 24px; }
     .page.active { display: block; }
-    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 14px; }
-    h2 { margin: 0; font-size: 15px; }
-    .muted { color: #89796c; font-size: 12px; line-height: 1.5; }
-    .small-button { border: 1px solid #ddc7b0; color: #7a4c2e; background: #fff9ee; border-radius: 8px; padding: 6px 9px; font-size: 12px; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 15px; }
+    h2 { margin: 0; font-size: 15px; font-weight: 600; }
+    .muted { color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .small-button { border: 1px solid var(--line); color: #374151; background: #fff; border-radius: 8px; padding: 7px 10px; font-size: 13px; }
     .outline { list-style: none; padding: 0; margin: 0 0 14px; }
     .outline li { margin: 3px 0; }
-    .outline-item { width: 100%; display: flex; gap: 9px; text-align: left; align-items: center; padding: 9px 10px; border: 1px solid transparent; border-radius: 9px; color: #49382e; background: transparent; }
-    .outline-item:hover { background: #f8efe3; }
-    .outline-item.current-item { border-color: #e8c9a8; background: #fff1df; font-weight: 650; }
-    .outline-item .dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: #c8b29d; }
-    .outline-item.current-item .dot { background: #b56635; }
+    .outline-item { width: 100%; display: flex; gap: 9px; text-align: left; align-items: center; padding: 10px 9px; border: 1px solid transparent; border-radius: 8px; color: #202123; background: transparent; font-size: 14px; }
+    .outline-item:hover { background: var(--soft); }
+    .outline-item.current-item { background: #f1f3f5; font-weight: 600; }
+    .outline-item .dot { width: 6px; height: 6px; flex: none; border-radius: 50%; background: #cbd0d6; }
+    .outline-item.current-item .dot { background: #202123; }
     .outline-item .label { flex: 1; line-height: 1.35; }
-    .outline-item .page-no { color: #968677; font-size: 11px; white-space: nowrap; }
-    .outline-children { margin: 0 0 0 16px; padding: 0 0 0 10px; border-left: 1px solid #e9dbcb; list-style: none; }
-    .empty { border: 1px dashed #decab4; border-radius: 11px; padding: 18px; color: #857469; background: #fffdf8; font-size: 13px; line-height: 1.6; }
-    .editor { border-top: 1px solid #e9dfd0; padding-top: 14px; margin-top: 16px; }
-    .editor summary { cursor: pointer; font-size: 12px; color: #8c5936; font-weight: 650; }
-    .field { display: block; margin: 12px 0; font-size: 11px; color: #796a5d; }
-    .field input, .field textarea, .field select { margin-top: 5px; width: 100%; padding: 9px 10px; border: 1px solid #ddcfbe; border-radius: 8px; color: #3b3029; background: #fff; outline-color: #b78258; }
+    .outline-item .page-no { color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .outline-children { margin: 0 0 0 16px; padding: 0 0 0 10px; border-left: 1px solid var(--line); list-style: none; }
+    .empty { border-radius: 9px; padding: 17px; color: var(--muted); background: var(--soft); font-size: 13px; line-height: 1.6; }
+    .editor { border-top: 1px solid var(--line); padding-top: 15px; margin-top: 18px; }
+    .editor summary { cursor: pointer; font-size: 13px; color: #374151; font-weight: 500; }
+    .field { display: block; margin: 12px 0; font-size: 13px; color: #4b5563; }
+    .field input, .field textarea, .field select { margin-top: 6px; width: 100%; padding: 9px 10px; border: 1px solid #d1d5db; border-radius: 8px; color: #202123; background: #fff; outline-color: #6b7280; }
     .field textarea { resize: vertical; min-height: 64px; }
     .two { display: grid; grid-template-columns: 1fr 80px; gap: 8px; }
-    .primary { background: #895332; color: white; border: 1px solid #895332; border-radius: 8px; padding: 9px 13px; font-size: 12px; font-weight: 650; }
+    .primary { background: #202123; color: white; border: 1px solid #202123; border-radius: 8px; padding: 9px 13px; font-size: 13px; font-weight: 600; }
     .primary:disabled { opacity: .55; cursor: wait; }
-    .map-wrap { background: #fffdf8; border: 1px solid #e7d9c9; border-radius: 12px; overflow: auto; min-height: 260px; }
+    .map-wrap { background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: auto; min-height: 260px; }
     svg { width: 100%; min-width: 310px; display: block; }
     .concept { cursor: pointer; }
-    .concept rect { fill: #fff2dd; stroke: #d6a878; stroke-width: 1.5; }
-    .concept.selected rect { fill: #e8b878; stroke: #a76537; stroke-width: 2; }
-    .concept text { fill: #513c2e; font-size: 12px; font-weight: 600; pointer-events: none; }
-    .edge { stroke: #bda48d; stroke-width: 1.6; fill: none; }
-    .edge-label { fill: #94745e; font-size: 9px; }
-    .concept-detail { margin: 11px 0 0; border-left: 3px solid #d4a06d; padding: 5px 0 5px 10px; font-size: 12px; line-height: 1.6; color: #625043; }
-    .concept-detail strong { display: block; color: #50392a; }
+    .concept rect { fill: #f7f7f8; stroke: #d1d5db; stroke-width: 1.5; }
+    .concept.selected rect { fill: #eef0f2; stroke: #4b5563; stroke-width: 1.5; }
+    .concept text { fill: #202123; font-size: 12px; font-weight: 500; pointer-events: none; }
+    .edge { stroke: #aeb4bc; stroke-width: 1.5; fill: none; }
+    .edge-label { fill: var(--muted); font-size: 9px; }
+    .concept-detail { margin: 12px 0 0; border-left: 2px solid #d1d5db; padding: 5px 0 5px 10px; font-size: 13px; line-height: 1.6; color: #4b5563; }
+    .concept-detail strong { display: block; color: #202123; }
     .chat { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
-    .bubble { border: 1px solid #e6dacb; border-radius: 11px; padding: 10px 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; background: #fffdf9; }
-    .bubble.question { background: #f1e4d2; margin-left: 18px; }
+    .bubble { border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; background: #fff; }
+    .bubble.question { background: var(--soft); margin-left: 18px; }
     .bubble.answer { margin-right: 12px; }
-    .bubble .who { display: block; margin-bottom: 4px; font-size: 11px; color: #986e4b; font-weight: 700; }
-    .ask-box { position: sticky; bottom: 0; background: #fbf8f1; padding-top: 10px; }
-    .ask-box textarea { width: 100%; min-height: 76px; resize: vertical; border: 1px solid #d9c7b1; border-radius: 10px; padding: 11px; background: #fff; outline-color: #b78258; }
+    .bubble .who { display: block; margin-bottom: 4px; font-size: 12px; color: var(--muted); font-weight: 600; }
+    .ask-box { position: sticky; bottom: 0; background: #fff; padding-top: 10px; }
+    .ask-box textarea { width: 100%; min-height: 76px; resize: vertical; border: 1px solid #d1d5db; border-radius: 10px; padding: 11px; background: #fff; outline-color: #6b7280; }
     .ask-actions { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-top: 7px; }
-    .status { font-size: 11px; color: #896d58; }
-    footer { border-top: 1px solid #e9dfd0; padding: 9px 18px; color: #9b8b7d; font-size: 10px; background: #fffdf9; }
+    .status { font-size: 12px; color: var(--muted); }
     @media (max-width: 360px) { header, .page { padding-left: 12px; padding-right: 12px; } }
   </style>
 </head>
@@ -109,7 +108,6 @@
         <form id="askForm" class="ask-box"><label class="field">相关讲义摘录（可选）<textarea id="sourceNotes" maxlength="10000" placeholder="粘贴当前页的一段原文，回答会更准确"></textarea></label><textarea id="question" required maxlength="2000" aria-label="提问" placeholder="比如：这里为什么要做比值检验？"></textarea><div class="ask-actions"><span id="askStatus" class="status">侧栏独立答疑，不打断主聊天</span><button class="primary" id="askButton" type="submit">提问</button></div></form>
       </section>
     </main>
-    <footer>在会话中打开或关闭此面板。目录和概念可以手动补充。</footer>
   </div>
   <script>
     const $ = (id) => document.getElementById(id);
@@ -163,7 +161,7 @@
         const cols = Math.min(2, count), rows = Math.ceil(count / cols), height = Math.max(260, rows * 116 + 35), width = 340;
         const graphic = svg('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': '概念关系图' });
         const positions = new Map(state.concepts.map((item, index) => [item.id, { x: cols === 1 ? 170 : 94 + (index % 2) * 152, y: 70 + Math.floor(index / cols) * 116 }]));
-        const defs = svg('defs'); const marker = svg('marker', { id: 'arrow', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 5, markerHeight: 5, orient: 'auto-start-reverse' }); marker.append(svg('path', { d: 'M 0 0 L 10 5 L 0 10 z', fill: '#bda48d' })); defs.append(marker); graphic.append(defs);
+        const defs = svg('defs'); const marker = svg('marker', { id: 'arrow', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 5, markerHeight: 5, orient: 'auto-start-reverse' }); marker.append(svg('path', { d: 'M 0 0 L 10 5 L 0 10 z', fill: '#aeb4bc' })); defs.append(marker); graphic.append(defs);
         for (const edge of state.edges) {
           const a = positions.get(edge.from), b = positions.get(edge.to); if (!a || !b) continue;
           const dy = b.y - a.y; const startY = a.y + (dy >= 0 ? 24 : -24), endY = b.y + (dy >= 0 ? -27 : 27);
@@ -215,7 +213,7 @@
       if (msg.id !== undefined) { const pending = requests.get(msg.id); if (!pending) return; requests.delete(msg.id); msg.error ? pending.reject(new Error(msg.error.message || '插件调用失败')) : pending.resolve(msg.result); return; }
       if (msg.method === 'ui/notifications/tool-result') applySync(msg.params);
     });
-    if (window.parent !== window) rpcRequest('ui/initialize', { appInfo: { name: 'xueqimo', version: '0.2.0' }, appCapabilities: {}, protocolVersion: '2026-01-26' })
+    if (window.parent !== window) rpcRequest('ui/initialize', { appInfo: { name: 'xueqimo', version: '0.3.0' }, appCapabilities: {}, protocolVersion: '2026-01-26' })
       .then(() => { hostConnected = true; window.parent.postMessage({ jsonrpc: '2.0', method: 'ui/notifications/initialized', params: {} }, '*'); })
       .catch(() => { $('askStatus').textContent = '无法连接插件宿主'; });
     else $('askStatus').textContent = '独立预览：目录与概念图可操作，问答需在插件中使用';
