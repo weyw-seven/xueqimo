@@ -4,7 +4,7 @@
 
 面板包括讲义目录、概念关系图和独立的提问框。主聊天可以继续讲解。面板中的回答由站点后端单独调用模型，需在部署环境中配置 `OPENAI_API_KEY`。浏览器的目录和概念内容目前保存在本地存储中。
 
-使用支持 Worker ES module 和 MCP 的托管环境部署时，需要在 `.openai/hosting.json` 中填写你自己的 Site `project_id`，并声明 `"capabilities": ["mcp"]`。构建与检查：
+使用 ChatGPT Sites 部署时，先把 `.openai/hosting.example.json` 复制为 `.openai/hosting.json`，填写你自己的 Site `project_id`。该示例已经声明了 MCP 能力。构建与检查：
 
 ```sh
 node scripts/build.mjs
