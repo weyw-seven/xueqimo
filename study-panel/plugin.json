@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "xueqimo-study-panel",
+  "version": "0.1.0",
+  "description": "学七馍的会话学习面板：讲义目录、概念关系与独立答疑。",
+  "author": { "name": "Xiaoyan Zhang" },
+  "homepage": "https://github.com/weyw-seven/xueqimo",
+  "repository": "https://github.com/weyw-seven/xueqimo",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "学七馍学习面板",
+        "shortDescription": "讲义目录、概念关系和侧栏答疑",
+        "developerName": "Xiaoyan Zhang",
+        "category": "Productivity",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://github.com/weyw-seven/xueqimo",
+        "defaultPrompt": ["打开学七馍学习面板。"]
+      }
+    }
+  }
+}
