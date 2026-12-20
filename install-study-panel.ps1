@@ -3,7 +3,9 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$pluginName = 'xueqimo-study-panel'
+$pluginName = 'xueqimo'
+$legacyName = 'xueqimo-study-panel'
+$packageDirectory = $legacyName
 $source = Join-Path $PSScriptRoot 'study-panel'
 if (-not (Test-Path -LiteralPath (Join-Path $source 'plugin.json'))) {
     throw "Study panel files not found: $source"
@@ -14,7 +16,7 @@ if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
 
 $homePath = [System.IO.Path]::GetFullPath($HomeDirectory)
 $pluginRoot = Join-Path $homePath '.codex\plugins'
-$target = Join-Path $pluginRoot $pluginName
+$target = Join-Path $pluginRoot $packageDirectory
 $marketplacePath = Join-Path $homePath '.agents\plugins\marketplace.json'
 
 New-Item -ItemType Directory -Path $pluginRoot -Force | Out-Null
@@ -33,7 +35,7 @@ New-Item -ItemType Directory -Path $marketplaceDirectory -Force | Out-Null
 if (Test-Path -LiteralPath $marketplacePath) {
     $catalog = Get-Content -LiteralPath $marketplacePath -Raw -Encoding UTF8 | ConvertFrom-Json
     if (-not $catalog.name) { throw "Existing marketplace has no name: $marketplacePath" }
-    $entries = @($catalog.plugins | Where-Object { $_.name -ne $pluginName })
+    $entries = @($catalog.plugins | Where-Object { $_.name -ne $pluginName -and $_.name -ne $legacyName })
 } else {
     $catalog = [pscustomobject]@{
         name = 'xueqimo-local'
@@ -44,7 +46,7 @@ if (Test-Path -LiteralPath $marketplacePath) {
 }
 $entries += [pscustomobject]@{
     name = $pluginName
-    source = [pscustomobject]@{ source = 'local'; path = "./.codex/plugins/$pluginName" }
+    source = [pscustomobject]@{ source = 'local'; path = "./.codex/plugins/$packageDirectory" }
     policy = [pscustomobject]@{ installation = 'AVAILABLE'; authentication = 'ON_INSTALL' }
     category = 'Productivity'
 }
@@ -56,5 +58,5 @@ Move-Item -LiteralPath $temporary -Destination $marketplacePath -Force
 
 Write-Host "Plugin files: $target"
 Write-Host "Marketplace: $marketplacePath"
-Write-Host 'Restart ChatGPT Desktop. In Plugins, select the local marketplace and install xueqimo-study-panel.'
+Write-Host 'Restart ChatGPT Desktop. In Plugins, select the local marketplace and install xueqimo.'
 Write-Host 'Sidebar Q&A also requires OPENAI_API_KEY. The outline and concept map do not.'
