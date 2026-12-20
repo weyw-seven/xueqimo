@@ -3,7 +3,7 @@
   "interface": { "displayName": "学七馍本地插件" },
   "plugins": [
     {
-      "name": "xueqimo-study-panel",
+      "name": "xueqimo",
       "source": { "source": "local", "path": "./study-panel" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
       "category": "Productivity"
