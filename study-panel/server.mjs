@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 const html = readFileSync(new URL('./public/panel.html', import.meta.url), 'utf8');
 const resourceUri = 'ui://xueqimo/study-panel';
 const resourceMime = 'text/html;profile=mcp-app';
-const version = '0.2.0';
+const version = '0.3.0';
 
 const text = (value) => String(value ?? '').trim();
 const clipped = (value, limit) => text(value).slice(0, limit);
