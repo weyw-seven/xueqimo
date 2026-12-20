@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学七馍 · 学习面板</title>
+  <style>
+    :root { color-scheme: light; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color: #3b3029; background: #fbf8f1; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 280px; }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    .shell { min-height: 100vh; display: flex; flex-direction: column; }
+    header { padding: 18px 18px 14px; background: #f5ead9; border-bottom: 1px solid #e6d7c2; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 750; letter-spacing: .02em; }
+    .bread { width: 28px; height: 28px; border: 3px solid #bf8651; border-radius: 50%; background: #f5d997; box-shadow: inset 0 0 0 3px #fbecc7; display: grid; place-items: center; font-size: 12px; color: #73482d; }
+    .eyebrow { margin: 15px 0 3px; color: #8a725f; font-size: 11px; letter-spacing: .08em; }
+    .lesson-title { display: block; border: 0; padding: 2px 0; width: 100%; background: transparent; font-size: 18px; font-weight: 720; color: #362b24; outline: none; }
+    .lesson-title::placeholder { color: #9c8b7d; }
+    .current { margin: 7px 0 0; font-size: 12px; color: #6f5d50; line-height: 1.5; }
+    nav { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid #e9dfd0; background: #fffdf9; }
+    nav button { border: 0; background: none; padding: 12px 5px 11px; color: #806d5c; font-size: 13px; border-bottom: 2px solid transparent; }
+    nav button[aria-selected="true"] { color: #8e4e25; border-color: #b56b3b; font-weight: 700; }
+    main { flex: 1; min-height: 0; }
+    .page { display: none; padding: 16px 18px 24px; }
+    .page.active { display: block; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 14px; }
+    h2 { margin: 0; font-size: 15px; }
+    .muted { color: #89796c; font-size: 12px; line-height: 1.5; }
+    .small-button { border: 1px solid #ddc7b0; color: #7a4c2e; background: #fff9ee; border-radius: 8px; padding: 6px 9px; font-size: 12px; }
+    .outline { list-style: none; padding: 0; margin: 0 0 14px; }
+    .outline li { margin: 3px 0; }
+    .outline-item { width: 100%; display: flex; gap: 9px; text-align: left; align-items: center; padding: 9px 10px; border: 1px solid transparent; border-radius: 9px; color: #49382e; background: transparent; }
+    .outline-item:hover { background: #f8efe3; }
+    .outline-item.current-item { border-color: #e8c9a8; background: #fff1df; font-weight: 650; }
+    .outline-item .dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: #c8b29d; }
+    .outline-item.current-item .dot { background: #b56635; }
+    .outline-item .label { flex: 1; line-height: 1.35; }
+    .outline-item .page-no { color: #968677; font-size: 11px; white-space: nowrap; }
+    .outline-children { margin: 0 0 0 16px; padding: 0 0 0 10px; border-left: 1px solid #e9dbcb; list-style: none; }
+    .empty { border: 1px dashed #decab4; border-radius: 11px; padding: 18px; color: #857469; background: #fffdf8; font-size: 13px; line-height: 1.6; }
+    .editor { border-top: 1px solid #e9dfd0; padding-top: 14px; margin-top: 16px; }
+    .editor summary { cursor: pointer; font-size: 12px; color: #8c5936; font-weight: 650; }
+    .field { display: block; margin: 12px 0; font-size: 11px; color: #796a5d; }
+    .field input, .field textarea, .field select { margin-top: 5px; width: 100%; padding: 9px 10px; border: 1px solid #ddcfbe; border-radius: 8px; color: #3b3029; background: #fff; outline-color: #b78258; }
+    .field textarea { resize: vertical; min-height: 64px; }
+    .two { display: grid; grid-template-columns: 1fr 80px; gap: 8px; }
+    .primary { background: #895332; color: white; border: 1px solid #895332; border-radius: 8px; padding: 9px 13px; font-size: 12px; font-weight: 650; }
+    .primary:disabled { opacity: .55; cursor: wait; }
+    .map-wrap { background: #fffdf8; border: 1px solid #e7d9c9; border-radius: 12px; overflow: auto; min-height: 260px; }
+    svg { width: 100%; min-width: 310px; display: block; }
+    .concept { cursor: pointer; }
+    .concept rect { fill: #fff2dd; stroke: #d6a878; stroke-width: 1.5; }
+    .concept.selected rect { fill: #e8b878; stroke: #a76537; stroke-width: 2; }
+    .concept text { fill: #513c2e; font-size: 12px; font-weight: 600; pointer-events: none; }
+    .edge { stroke: #bda48d; stroke-width: 1.6; fill: none; }
+    .edge-label { fill: #94745e; font-size: 9px; }
+    .concept-detail { margin: 11px 0 0; border-left: 3px solid #d4a06d; padding: 5px 0 5px 10px; font-size: 12px; line-height: 1.6; color: #625043; }
+    .concept-detail strong { display: block; color: #50392a; }
+    .chat { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+    .bubble { border: 1px solid #e6dacb; border-radius: 11px; padding: 10px 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; background: #fffdf9; }
+    .bubble.question { background: #f1e4d2; margin-left: 18px; }
+    .bubble.answer { margin-right: 12px; }
+    .bubble .who { display: block; margin-bottom: 4px; font-size: 11px; color: #986e4b; font-weight: 700; }
+    .ask-box { position: sticky; bottom: 0; background: #fbf8f1; padding-top: 10px; }
+    .ask-box textarea { width: 100%; min-height: 76px; resize: vertical; border: 1px solid #d9c7b1; border-radius: 10px; padding: 11px; background: #fff; outline-color: #b78258; }
+    .ask-actions { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-top: 7px; }
+    .status { font-size: 11px; color: #896d58; }
+    footer { border-top: 1px solid #e9dfd0; padding: 9px 18px; color: #9b8b7d; font-size: 10px; background: #fffdf9; }
+    @media (max-width: 360px) { header, .page { padding-left: 12px; padding-right: 12px; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand"><span class="bread" aria-hidden="true">⌣</span><span>学七馍</span></div>
+      <div class="eyebrow">当前讲义</div>
+      <input id="lessonTitle" class="lesson-title" aria-label="讲义名称" placeholder="给这份讲义起个名字">
+      <p id="currentLabel" class="current">还没有指定学习位置</p>
+    </header>
+    <nav aria-label="学习面板">
+      <button type="button" data-tab="outline" aria-selected="true">讲义目录</button>
+      <button type="button" data-tab="map" aria-selected="false">概念关系</button>
+      <button type="button" data-tab="ask" aria-selected="false">随时提问</button>
+    </nav>
+    <main>
+      <section class="page active" id="outlinePage" aria-label="讲义目录">
+        <div class="section-head"><h2>讲义目录</h2><span class="muted">点击条目定位</span></div>
+        <div id="outlineContent"></div>
+        <details class="editor"><summary>添加目录条目</summary>
+          <form id="outlineForm">
+            <label class="field">标题<input name="title" required maxlength="150" placeholder="例如：2.1 最速下降法"></label>
+            <div class="two"><label class="field">上级章节<select name="parentId" id="parentSelect"></select></label><label class="field">页码<input name="page" maxlength="24" placeholder="12"></label></div>
+            <button class="primary" type="submit">加入目录</button>
+          </form>
+        </details>
+      </section>
+      <section class="page" id="mapPage" aria-label="概念关系">
+        <div class="section-head"><h2>概念关系</h2><span class="muted">点选概念查看说明</span></div>
+        <div id="mapContent"></div><div id="conceptDetail"></div>
+        <details class="editor"><summary>添加概念或关系</summary>
+          <form id="conceptForm"><label class="field">概念名称<input name="label" required maxlength="150" placeholder="例如：下降方向"></label><label class="field">简短说明<textarea name="summary" maxlength="400" placeholder="它在方法中起什么作用？"></textarea></label><button class="primary" type="submit">加入概念</button></form>
+          <form id="edgeForm"><div class="two" style="grid-template-columns:1fr 1fr"><label class="field">从<select id="edgeFrom" required></select></label><label class="field">到<select id="edgeTo" required></select></label></div><label class="field">关系<input name="label" maxlength="60" placeholder="例如：决定步长"></label><button class="small-button" type="submit">连接概念</button></form>
+        </details>
+      </section>
+      <section class="page" id="askPage" aria-label="侧栏答疑">
+        <div class="section-head"><h2>随时提问</h2><span class="muted">回答只显示在这里</span></div>
+        <div id="chatContent" class="chat" aria-live="polite"></div>
+        <form id="askForm" class="ask-box"><label class="field">相关讲义摘录（可选）<textarea id="sourceNotes" maxlength="10000" placeholder="粘贴当前页的一段原文，回答会更准确"></textarea></label><textarea id="question" required maxlength="2000" aria-label="提问" placeholder="比如：这里为什么要做比值检验？"></textarea><div class="ask-actions"><span id="askStatus" class="status">侧栏独立答疑，不打断主聊天</span><button class="primary" id="askButton" type="submit">提问</button></div></form>
+      </section>
+    </main>
+    <footer>在会话中打开或关闭此面板。目录和概念可以手动补充。</footer>
+  </div>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const S = 'http://www.w3.org/2000/svg';
+    const storageKey = 'xueqimo-study-panel-v1';
+    const blank = () => ({ title: '', currentId: '', sourceNotes: '', outline: [], concepts: [], edges: [], history: [] });
+    const sample = { title: '单纯形法 · 学习示例', currentId: 's2', sourceNotes: '', outline: [{ id: 's1', title: '1. 从可行解到顶点', page: '3', parentId: '' }, { id: 's2', title: '2. 换基与比值检验', page: '12', parentId: '' }, { id: 's3', title: '2.1 选择离基变量', page: '14', parentId: 's2' }], concepts: [{ id: 'c1', label: '基可行解', summary: '由一组基变量构成的可行解。' }, { id: 'c2', label: '检验数', summary: '判断非基变量进入基后目标值的变化。' }, { id: 'c3', label: '比值检验', summary: '维持可行性，并确定哪个变量离基。' }, { id: 'c4', label: '换基', summary: '沿相邻顶点更新当前基。' }], edges: [{ from: 'c1', to: 'c2', label: '判断改进' }, { from: 'c2', to: 'c3', label: '选入基变量后' }, { from: 'c3', to: 'c4', label: '确定离基' }], history: [] };
+    let state = blank();
+    try { state = { ...blank(), ...JSON.parse(localStorage.getItem(storageKey) || 'null') }; } catch (_) {}
+    if (location.search.includes('demo=1') && !state.outline.length) state = sample;
+    let selectedConcept = '';
+    let activeTab = 'outline';
+    let busy = false;
+    let hostConnected = false;
+    let nextRpcId = 0;
+    const requests = new Map();
+
+    function persist() { try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch (_) {} }
+    function el(tag, className, value) { const node = document.createElement(tag); if (className) node.className = className; if (value !== undefined) node.textContent = value; return node; }
+    function svg(tag, attrs = {}) { const node = document.createElementNS(S, tag); for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, String(value)); return node; }
+    function currentItem() { return state.outline.find((item) => item.id === state.currentId); }
+    function showTab(name) { activeTab = name; document.querySelectorAll('nav button').forEach((button) => button.setAttribute('aria-selected', String(button.dataset.tab === name))); document.querySelectorAll('.page').forEach((page) => page.classList.toggle('active', page.id === name + 'Page')); }
+
+    function renderOutline() {
+      const root = $('outlineContent'); root.replaceChildren();
+      if (!state.outline.length) root.append(el('div', 'empty', '目录还没有内容。讲到一章时，可以让主聊天同步目录，也可以在下面手动添加。'));
+      const ids = new Set(state.outline.map((item) => item.id));
+      const renderLevel = (parentId, visited = new Set()) => {
+        const list = el('ul', parentId ? 'outline-children' : 'outline');
+        for (const item of state.outline.filter((row) => (ids.has(row.parentId) ? row.parentId : '') === parentId)) {
+          if (visited.has(item.id)) continue;
+          const next = new Set(visited); next.add(item.id);
+          const li = el('li'); const button = el('button', 'outline-item' + (item.id === state.currentId ? ' current-item' : ''));
+          button.type = 'button'; button.append(el('span', 'dot'), el('span', 'label', item.title));
+          if (item.page) button.append(el('span', 'page-no', 'p. ' + item.page));
+          button.addEventListener('click', () => { state.currentId = item.id; persist(); render(); });
+          li.append(button); const children = renderLevel(item.id, next); if (children.childElementCount) li.append(children); list.append(li);
+        }
+        return list;
+      };
+      root.append(renderLevel(''));
+      const select = $('parentSelect'); select.replaceChildren(new Option('顶层章节', ''));
+      state.outline.forEach((item) => select.add(new Option(item.title, item.id)));
+    }
+
+    function renderMap() {
+      const root = $('mapContent'); root.replaceChildren();
+      if (!state.concepts.length) { root.append(el('div', 'empty', '这里会呈现概念之间的联系。讲义同步后会出现概念图，也可以在下方自己添加。')); }
+      else {
+        const wrap = el('div', 'map-wrap'); const count = state.concepts.length;
+        const cols = Math.min(2, count), rows = Math.ceil(count / cols), height = Math.max(260, rows * 116 + 35), width = 340;
+        const graphic = svg('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': '概念关系图' });
+        const positions = new Map(state.concepts.map((item, index) => [item.id, { x: cols === 1 ? 170 : 94 + (index % 2) * 152, y: 70 + Math.floor(index / cols) * 116 }]));
+        const defs = svg('defs'); const marker = svg('marker', { id: 'arrow', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 5, markerHeight: 5, orient: 'auto-start-reverse' }); marker.append(svg('path', { d: 'M 0 0 L 10 5 L 0 10 z', fill: '#bda48d' })); defs.append(marker); graphic.append(defs);
+        for (const edge of state.edges) {
+          const a = positions.get(edge.from), b = positions.get(edge.to); if (!a || !b) continue;
+          const dy = b.y - a.y; const startY = a.y + (dy >= 0 ? 24 : -24), endY = b.y + (dy >= 0 ? -27 : 27);
+          graphic.append(svg('path', { class: 'edge', d: `M ${a.x} ${startY} Q ${(a.x + b.x) / 2} ${(startY + endY) / 2} ${b.x} ${endY}`, 'marker-end': 'url(#arrow)' }));
+          if (edge.label) { const label = svg('text', { class: 'edge-label', x: (a.x + b.x) / 2, y: (startY + endY) / 2 - 4, 'text-anchor': 'middle' }); label.textContent = edge.label.slice(0, 12); graphic.append(label); }
+        }
+        for (const item of state.concepts) {
+          const p = positions.get(item.id); const group = svg('g', { class: 'concept' + (selectedConcept === item.id ? ' selected' : ''), tabindex: 0, role: 'button', 'aria-label': item.label });
+          group.append(svg('rect', { x: p.x - 60, y: p.y - 24, width: 120, height: 48, rx: 13 }));
+          const label = svg('text', { x: p.x, y: p.y + 4, 'text-anchor': 'middle' }); label.textContent = item.label.length > 9 ? item.label.slice(0, 8) + '…' : item.label; group.append(label);
+          const select = () => { selectedConcept = item.id; renderMap(); }; group.addEventListener('click', select); group.addEventListener('keydown', (e) => { if (e.key === 'Enter') select(); }); graphic.append(group);
+        }
+        wrap.append(graphic); root.append(wrap);
+      }
+      const detail = $('conceptDetail'); detail.replaceChildren();
+      const selected = state.concepts.find((item) => item.id === selectedConcept);
+      if (selected) { const block = el('div', 'concept-detail'); block.append(el('strong', '', selected.label), el('span', '', selected.summary || '暂无说明。')); detail.append(block); }
+      for (const [id, placeholder] of [['edgeFrom', '起点概念'], ['edgeTo', '终点概念']]) { const field = $(id); const old = field.value; field.replaceChildren(new Option(placeholder, '')); state.concepts.forEach((item) => field.add(new Option(item.label, item.id))); field.value = old; }
+    }
+
+    function renderChat() {
+      const root = $('chatContent'); root.replaceChildren();
+      if (!state.history.length) root.append(el('div', 'empty', '可以从当前卡住的一步问起。侧栏会依据这里的目录、概念关系和你贴出的讲义摘录回答，不会打断主聊天。'));
+      for (const turn of state.history) {
+        for (const [kind, value, who] of [['question', turn.question, '你'], ['answer', turn.answer, '侧栏答疑']]) {
+          if (!value) continue; const bubble = el('div', 'bubble ' + kind); bubble.append(el('span', 'who', who), el('span', '', value)); root.append(bubble);
+        }
+      }
+      $('sourceNotes').value = state.sourceNotes;
+    }
+
+    function render() {
+      $('lessonTitle').value = state.title;
+      const current = currentItem(); $('currentLabel').textContent = current ? `正在学习：${current.title}${current.page ? ' · p. ' + current.page : ''}` : '还没有指定学习位置';
+      renderOutline(); renderMap(); renderChat();
+    }
+
+    function applySync(result) {
+      const data = result?.structuredContent || result?.result?.structuredContent || result;
+      if (data?.kind !== 'sync' || !data.lesson) return;
+      state = { ...state, ...data.lesson, history: state.history };
+      selectedConcept = ''; persist(); render();
+    }
+
+    function rpcRequest(method, params) { return new Promise((resolve, reject) => { const id = ++nextRpcId; requests.set(id, { resolve, reject }); window.parent.postMessage({ jsonrpc: '2.0', id, method, params }, '*'); setTimeout(() => { if (requests.has(id)) { requests.delete(id); reject(new Error('等待插件连接超时')); } }, 65000); }); }
+    window.addEventListener('message', (event) => {
+      if (event.source !== window.parent) return;
+      const msg = event.data; if (!msg || msg.jsonrpc !== '2.0') return;
+      if (msg.id !== undefined) { const pending = requests.get(msg.id); if (!pending) return; requests.delete(msg.id); msg.error ? pending.reject(new Error(msg.error.message || '插件调用失败')) : pending.resolve(msg.result); return; }
+      if (msg.method === 'ui/notifications/tool-result') applySync(msg.params);
+    });
+    if (window.parent !== window) rpcRequest('ui/initialize', { appInfo: { name: 'xueqimo-study-panel', version: '0.1.0' }, appCapabilities: {}, protocolVersion: '2026-01-26' })
+      .then(() => { hostConnected = true; window.parent.postMessage({ jsonrpc: '2.0', method: 'ui/notifications/initialized', params: {} }, '*'); })
+      .catch(() => { $('askStatus').textContent = '无法连接插件宿主'; });
+    else $('askStatus').textContent = '独立预览：目录与概念图可操作，问答需在插件中使用';
+
+    document.querySelectorAll('nav button').forEach((button) => button.addEventListener('click', () => showTab(button.dataset.tab)));
+    $('lessonTitle').addEventListener('change', (event) => { state.title = event.target.value.trim().slice(0, 120); persist(); });
+    $('outlineForm').addEventListener('submit', (event) => { event.preventDefault(); const form = event.currentTarget; const data = new FormData(form); const title = String(data.get('title') || '').trim(); if (!title) return; const item = { id: crypto.randomUUID(), title, page: String(data.get('page') || '').trim(), parentId: String(data.get('parentId') || '') }; state.outline.push(item); state.currentId = item.id; form.reset(); persist(); render(); });
+    $('conceptForm').addEventListener('submit', (event) => { event.preventDefault(); const form = event.currentTarget; const data = new FormData(form); const label = String(data.get('label') || '').trim(); if (!label) return; const concept = { id: crypto.randomUUID(), label, summary: String(data.get('summary') || '').trim() }; state.concepts.push(concept); selectedConcept = concept.id; form.reset(); persist(); render(); });
+    $('edgeForm').addEventListener('submit', (event) => { event.preventDefault(); const from = $('edgeFrom').value, to = $('edgeTo').value; if (!from || !to || from === to) return; state.edges.push({ from, to, label: String(new FormData(event.currentTarget).get('label') || '').trim() }); event.currentTarget.reset(); persist(); render(); });
+    $('sourceNotes').addEventListener('change', (event) => { state.sourceNotes = event.target.value.slice(0, 10000); persist(); });
+    $('askForm').addEventListener('submit', async (event) => {
+      event.preventDefault(); if (busy) return;
+      const question = $('question').value.trim(); if (!question) return;
+      if (!hostConnected) { $('askStatus').textContent = '请在 ChatGPT 插件面板中提问'; return; }
+      busy = true; $('askButton').disabled = true; $('askStatus').textContent = '正在思考…';
+      const previous = state.history.slice(-5); state.sourceNotes = $('sourceNotes').value.slice(0, 10000);
+      state.history.push({ question, answer: '' }); $('question').value = ''; renderChat();
+      try {
+        const result = await rpcRequest('tools/call', { name: 'ask_study_question', arguments: { question, title: state.title, current: currentItem()?.title || '', sourceNotes: state.sourceNotes, outline: state.outline, concepts: state.concepts, edges: state.edges, history: previous } });
+        const data = result?.structuredContent || result;
+        state.history.at(-1).answer = data?.answer || data?.message || '没有收到回答。';
+        $('askStatus').textContent = data?.kind === 'error' ? '问答未完成' : '已回答';
+      } catch (error) { state.history.at(-1).answer = '连接失败：' + (error?.message || '请重试。'); $('askStatus').textContent = '连接失败'; }
+      finally { busy = false; $('askButton').disabled = false; persist(); renderChat(); }
+    });
+    render();
+  </script>
+</body>
+</html>
