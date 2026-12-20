@@ -38,6 +38,10 @@ npx skills add weyw-seven/xueqimo -g -a claude-code --copy -y
 
 如果只卡在一处，也可以指出页码和具体步骤，让它从那里接着讲。
 
+## 学习面板原型
+
+[`study-panel/`](study-panel/) 是另一个可选组件，面向 ChatGPT 桌面端的本地会话。它提供可手动打开的讲义目录、概念关系图和侧栏提问框。侧栏问答使用独立的 OpenAI API 请求，不占用主聊天的讲解。安装步骤、密钥配置和目前的限制见 [面板说明](study-panel/README.md)。
+
 ## 文件与许可
 
 `SKILL.md` 是教学规则，`agents/openai.yaml` 是名称及图标配置，`assets/icon.svg` 是卡通白吉馍图标，`assets/baijimo-generated.png` 是生成的图标原稿。本项目按 [MIT License](LICENSE) 开源。
